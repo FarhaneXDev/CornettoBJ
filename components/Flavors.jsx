@@ -24,7 +24,7 @@ export default function Flavors() {
           observer.disconnect();
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.12 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -34,34 +34,38 @@ export default function Flavors() {
     <section
       id="flavors"
       ref={sectionRef}
-      className="relative bg-brown pt-44 pb-24 px-6 md:pt-52 md:pb-32 overflow-hidden"
+      className="relative bg-brown pt-32 pb-20 px-5 sm:pt-44 sm:pb-24 sm:px-6 md:pt-52 md:pb-32 overflow-hidden"
     >
-      {/* Vague de crème en haut de Nos Saveurs (répète la coulée de crème entre About et Nos Saveurs) */}
+      {/* Vague de crème en haut de Nos Saveurs */}
       <div className="pointer-events-none absolute top-0 left-0 w-full z-10">
-        <Wave fill="var(--color-cream)" flip height={170} />
+        <Wave
+          fill="var(--color-cream)"
+          flip
+          height={150}
+          className="h-[110px] sm:h-[150px] md:h-[170px]"
+        />
       </div>
 
       <div className="mx-auto max-w-7xl relative z-20">
         {/* En-tête avec animation douce gauche / droite */}
-        <div className="mb-16 flex flex-wrap items-end justify-between gap-4 md:items-center">
+        <div className="mb-12 sm:mb-16 flex flex-col sm:flex-row sm:flex-wrap items-center sm:items-end justify-between gap-4 text-center sm:text-left">
           <div
             className={`transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isVisible
                 ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-12"
+                : "opacity-0 -translate-x-10"
             }`}
           >
-            <h2 className="text-[44px] font-display font-bold leading-tight text-white md:text-[56px]">
+            <h2 className="text-[38px] sm:text-[44px] font-display font-bold leading-tight text-white md:text-[56px]">
               Nos
-              <br />
-              Saveurs
+              <br className="hidden sm:block" /> Saveurs
             </h2>
           </div>
           <p
             className={`max-w-sm text-white/90 text-sm leading-relaxed md:text-base transition-all duration-[1400ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isVisible
                 ? "opacity-100 translate-x-0"
-                : "opacity-0 translate-x-12"
+                : "opacity-0 translate-x-10"
             }`}
           >
             Découvrez toutes nos glaces artisanales aux fruits du Bénin,
@@ -69,8 +73,8 @@ export default function Flavors() {
           </p>
         </div>
 
-        {/* Grille présentant directement toutes les 5 saveurs (sans flèches) */}
-        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        {/* Grille responsive présentant toutes les 5 saveurs */}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 max-w-md sm:max-w-none mx-auto">
           {SAVEURS.map((s, i) => (
             <article
               key={s.key}
@@ -80,7 +84,7 @@ export default function Flavors() {
                   : "opacity-0 translate-y-16 scale-90"
               }`}
               style={{
-                transitionDelay: isVisible ? `${200 + i * 180}ms` : "0ms",
+                transitionDelay: isVisible ? `${150 + i * 160}ms` : "0ms",
               }}
             >
               <div className="flex w-full items-center justify-center py-2 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-2">

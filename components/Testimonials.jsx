@@ -44,7 +44,7 @@ export default function Testimonials() {
         });
       },
       {
-        threshold: 0.25,
+        threshold: 0.15,
       }
     );
 
@@ -58,6 +58,8 @@ export default function Testimonials() {
   useEffect(() => {
     if (!hasTriggered) return;
 
+    const isMobile = window.innerWidth < 768;
+
     // Animation douce du titre
     if (headerRef.current) {
       gsap.fromTo(
@@ -68,13 +70,13 @@ export default function Testimonials() {
     }
 
     // Animation en arc de demi-cercle (180 degrés) quittant la droite
-    // pour venir s'aligner à leur position finale
+    // avec amplitude calibrée sur mobile comme sur desktop
     cardsRef.current.forEach((card, i) => {
       if (!card) return;
       const progress = { t: 0 };
-      const startX = 520 + i * 90; // part de la droite
-      const arcRadiusY = 175 + i * 25; // hauteur du demi-cercle (180°)
-      const finalRot = testimonials[i].finalRot;
+      const startX = isMobile ? 210 + i * 35 : 520 + i * 90;
+      const arcRadiusY = isMobile ? 110 + i * 15 : 175 + i * 25;
+      const finalRot = isMobile ? testimonials[i].finalRot * 0.5 : testimonials[i].finalRot;
 
       gsap.set(card, {
         opacity: 0,
@@ -86,18 +88,14 @@ export default function Testimonials() {
 
       gsap.to(progress, {
         t: 1,
-        duration: 2.1, // douce et un peu lente pour bien voir la trajectoire en demi-cercle
+        duration: 2.1,
         delay: 0.25 + i * 0.32,
         ease: "power2.out",
         onUpdate: () => {
           const p = progress.t;
-          // Angle qui parcourt 180° (de PI à 0 radians)
           const angle = (1 - p) * Math.PI;
-          // X glisse de la droite (startX) jusqu'à 0 (alignement final)
           const x = (1 - p) * startX;
-          // Y décrit une arche de demi-cercle (sin(angle) vaut 0 au départ à droite, culmine à 90°, et revient à 0 à l'arrivée)
           const y = -Math.sin(angle) * arcRadiusY;
-          // Rotation de 180° vers l'inclinaison finale de la carte
           const rot = (1 - p) * 180 + p * finalRot;
           const sc = 0.82 + 0.18 * p;
           const op = Math.min(1, p * 2.2);
@@ -117,28 +115,30 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative bg-cream py-28 px-6 md:py-40 overflow-hidden"
+      className="relative bg-cream py-20 px-5 sm:py-28 sm:px-6 md:py-40 overflow-hidden"
       ref={containerRef}
     >
       <div className="mx-auto max-w-5xl text-center">
         <div ref={headerRef} className="opacity-0">
-          <h2 className="text-[44px] font-display font-bold text-brown-dark leading-[1.05] md:text-[56px]">
+          <h2 className="text-[34px] sm:text-[44px] font-display font-bold text-brown-dark leading-[1.08] md:text-[56px]">
             Ils ne s&rsquo;en lassent pas
           </h2>
-          <p className="mt-6 max-w-xl mx-auto text-lg font-medium text-brown-dark/80 leading-relaxed">
+          <p className="mt-4 sm:mt-6 max-w-xl mx-auto text-base sm:text-lg font-medium text-brown-dark/80 leading-relaxed">
             Découvrez ce que nos clients disent de leurs glaces préférées.
           </p>
 
-          <div className="mt-14 flex items-center justify-center gap-6 flex-wrap">
-            <span className="text-4xl text-green animate-wiggle">✦</span>
+          <div className="mt-10 sm:mt-14 flex items-center justify-center gap-6 flex-wrap">
+            <span className="text-3xl sm:text-4xl text-green animate-wiggle">
+              ✦
+            </span>
             <span
-              className="text-4xl text-green/50 animate-wiggle"
+              className="text-3xl sm:text-4xl text-green/50 animate-wiggle"
               style={{ animationDelay: "0.8s" }}
             >
               ∼
             </span>
             <span
-              className="text-4xl text-green animate-wiggle"
+              className="text-3xl sm:text-4xl text-green animate-wiggle"
               style={{ animationDelay: "1.6s" }}
             >
               ✦
@@ -146,7 +146,7 @@ export default function Testimonials() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-wrap justify-center gap-6 md:gap-8">
+        <div className="mt-14 sm:mt-20 flex flex-wrap justify-center gap-6 md:gap-8">
           {testimonials.map((t, i) => (
             <article
               key={t.name}
@@ -154,12 +154,12 @@ export default function Testimonials() {
                 cardsRef.current[i] = el;
               }}
               style={{ opacity: 0 }}
-              className="relative w-72 rounded-2xl bg-white p-8 text-left shadow-2xl shadow-green-dark/15 border border-green/20 will-change-transform"
+              className="relative w-full max-w-[310px] sm:w-72 rounded-2xl bg-white p-7 sm:p-8 text-left shadow-2xl shadow-green-dark/15 border border-green/20 will-change-transform"
             >
               <div className="absolute -top-4 left-4 text-4xl text-green-light opacity-60">
                 “
               </div>
-              <p className="text-lg font-medium text-ink leading-relaxed mb-6">
+              <p className="text-base sm:text-lg font-medium text-ink leading-relaxed mb-6">
                 {t.text}
               </p>
               <div className="flex items-center gap-3">

@@ -65,7 +65,7 @@ export default function FAQ() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -86,7 +86,7 @@ export default function FAQ() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative bg-green py-28 px-6 md:py-40 overflow-hidden"
+      className="relative bg-green py-20 px-5 sm:py-28 sm:px-6 md:py-40 overflow-hidden"
     >
       <div className="absolute inset-0 -z-10 opacity-40">
         <svg
@@ -101,23 +101,23 @@ export default function FAQ() {
         </svg>
       </div>
 
-      <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
         <div
-          className={`transition-all duration-[1500ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`text-center lg:text-left transition-all duration-[1500ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isVisible
-              ? "opacity-100 -translate-x-0"
-              : "opacity-0 -translate-x-14"
+              ? "opacity-100 translate-x-0"
+              : "opacity-0 -translate-x-10"
           }`}
         >
-          <h2 className="text-[56px] font-display font-bold text-white leading-[1.05]">
+          <h2 className="text-[42px] sm:text-[56px] font-display font-bold text-white leading-[1.05]">
             FAQ&apos;s
           </h2>
-          <p className="mt-6 text-lg font-medium text-white/90 leading-relaxed md:text-xl">
+          <p className="mt-4 sm:mt-6 text-base sm:text-lg font-medium text-white/90 leading-relaxed md:text-xl max-w-xl mx-auto lg:mx-0">
             Vous avez des questions sur nos glaces, la livraison ou les
             commandes en gros ? Retrouvez ici les réponses aux questions les
             plus fréquentes.
           </p>
-          <div className="mt-10 flex gap-3">
+          <div className="mt-7 sm:mt-10 flex justify-center lg:justify-start gap-3">
             {socials.map((s) => (
               <a
                 key={s.id}
@@ -133,7 +133,7 @@ export default function FAQ() {
           </div>
         </div>
 
-        <div className="space-y-3.5">
+        <div className="space-y-3 sm:space-y-3.5">
           {questions.map((item, i) => {
             const isOpen = openIdx === i;
             return (
@@ -142,7 +142,7 @@ export default function FAQ() {
                 className={`group relative transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isVisible
                     ? "opacity-100 translate-x-0"
-                    : "opacity-0 translate-x-16"
+                    : "opacity-0 translate-x-12"
                 }`}
                 style={{
                   transitionDelay: isVisible ? `${200 + i * 180}ms` : "0ms",
@@ -153,18 +153,20 @@ export default function FAQ() {
                   onClick={() => setOpenIdx(isOpen ? null : i)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${i}`}
-                  className="flex w-full items-center justify-between gap-3 rounded-full bg-white px-6 py-4 shadow-lg shadow-green-dark/20 transition-all duration-300 hover:shadow-green-dark/30"
+                  className="flex w-full items-center justify-between gap-3 rounded-2xl sm:rounded-full bg-white px-5 sm:px-6 py-3.5 sm:py-4 shadow-lg shadow-green-dark/20 transition-all duration-300 hover:shadow-green-dark/30"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-xl font-display font-bold text-green-dark">
+                    <span className="text-lg sm:text-xl font-display font-bold text-green-dark shrink-0">
                       {item.emoji}
                     </span>
-                    <span className="text-sm font-semibold text-green-dark text-left">
+                    <span className="text-xs sm:text-sm font-semibold text-green-dark text-left leading-snug">
                       {item.q}
                     </span>
                   </div>
                   <span
-                    className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-white border border-green-dark/30 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                    className={`w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full flex items-center justify-center bg-white border border-green-dark/30 transition-transform duration-300 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -183,7 +185,7 @@ export default function FAQ() {
                 {isOpen && (
                   <div
                     id={`faq-answer-${i}`}
-                    className="mt-2 rounded-2xl bg-white px-6 py-4 text-sm text-brown-dark leading-relaxed shadow-lg shadow-green-dark/10 border border-green-dark/20"
+                    className="mt-2 rounded-2xl bg-white px-5 sm:px-6 py-4 text-xs sm:text-sm text-brown-dark leading-relaxed shadow-lg shadow-green-dark/10 border border-green-dark/20"
                   >
                     {item.a}
                   </div>
